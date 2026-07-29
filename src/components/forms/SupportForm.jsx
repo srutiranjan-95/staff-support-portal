@@ -71,39 +71,39 @@ export default function SupportForm({ config, onBack, onNotify }) {
     let response;
 
     if (config.type === "software") {
-      // Software Issue API
-      formData.append("complaint_type", "software");
-      formData.append("employee_name", values.empName);
-      formData.append("employee_id", values.empId);
-      formData.append("department", values.department);
-      formData.append("issue_title", values.issueTitle);
-      formData.append("description", values.description);
+  // Software Issue API
 
-      if (file) {
-        formData.append("screenshot", file);
-      }
+  formData.append("complaint_type", "software");
+  formData.append("store_name", values.storeName);
+  formData.append("customer_id", values.customerId);
+  formData.append("client_or_server", values.clientOrServer);
+  formData.append("issue_title", values.issue);
+  formData.append("description", values.description);
+  formData.append("store_location", values.storeLocation);
 
-      response = await createComplaint(formData);
-    } else {
-      // Staff Complaint API
-      formData.append("complaint_type", "staff");
-      formData.append("employee_name", values.empName);
-      formData.append("employee_id", values.empId);
-      formData.append("department", values.department);
+  if (file) {
+    formData.append("screenshot", file);
+  }
 
-      if (values.against) {
-        formData.append("complaint_against", values.against);
-      }
- 
-      formData.append("complaint_subject", values.subject);
-      formData.append("complaint_details", values.details);
+  response = await createComplaint(formData);
+}  else {
+  // Staff Complaint API
 
-      if (file) {
-        formData.append("attachment", file);
-      }
+  formData.append("complaint_type", "staff");
+  formData.append("employee_name", values.empName);
+  formData.append("employee_phone", values.empPhone);
+  formData.append("complain_category", values.subject);
+  formData.append("if_other", values.otherSubject || "");
+  formData.append("confidential", values.confidential);
+  formData.append("complaint_details", values.details);
+  formData.append("safety_concern", values.safetyConcern);
 
-      response = await createStaffComplaint(formData);
-    }
+  if (file) {
+    formData.append("attachment", file);
+  }
+
+  response = await createStaffComplaint(formData);
+}
 
     if (response.status) {
       setReferenceId(

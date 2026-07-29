@@ -30,7 +30,7 @@ export default function FormField({ field, value, error, onChange }) {
       {type === "select" && (
         <select id={id} value={value} onChange={handleChange}>
           <option value="" disabled>
-            Select department
+            Choose an option
           </option>
           {options.map((opt) => (
             <option key={opt} value={opt}>
