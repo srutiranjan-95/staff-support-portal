@@ -1,22 +1,50 @@
 import { CheckIcon } from "../icons/Icons.jsx";
+import { Download } from "lucide-react";
 
-export default function SuccessScreen({ title, message, referenceId, resetLabel, onReset, onBackHome }) {
+export default function SuccessScreen({
+  title,
+  message,
+  referenceId,
+  resetLabel,
+  onReset,
+  onDownload,
+}) {
   return (
     <div className="success-wrap">
+
       <div className="success-circle">
         <CheckIcon />
       </div>
-      <h2>{title}</h2>
-      <p>{message}</p>
-      <div className="success-ref">Reference ID: {referenceId}</div>
+
+      <h2 className="success-title">{title}</h2>
+
+      <p className="success-message">
+         {message}
+      </p>
+
+      <div className="success-ref">
+        Reference ID: <strong>{referenceId}</strong>
+      </div>
+
+      <button
+        className="download-btn"
+        type="button"
+        onClick={onDownload}
+      >
+        <Download size={18} />
+        Download Response
+      </button>
+
       <div className="success-actions">
-        <button className="btn-secondary" onClick={onReset} type="button">
+        <button
+          className="btn-secondary"
+          type="button"
+          onClick={onReset}
+        >
           {resetLabel}
         </button>
-        {/* <button className="link-btn" onClick={onBackHome} type="button">
-          Back to Staff Portal
-        </button> */}
       </div>
+
     </div>
   );
 }

@@ -577,3 +577,54 @@ textarea {
   stroke: var(--green);
   flex-shrink: 0;
 }
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin: 0 auto 22px;
+  padding: 13px 22px;
+
+  background: var(--blue);
+  color: #fff;
+
+  border: 1.8px solid var(--blue);
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+
+  min-width: 220px;
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+}
+
+.download-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.download-btn:hover {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.3);
+}
+
+.download-btn:active {
+  transform: scale(0.98);
+}
+
+.download-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.18),
+    0 12px 28px rgba(37, 99, 235, 0.3);
+}
