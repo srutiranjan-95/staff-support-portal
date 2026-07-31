@@ -291,6 +291,7 @@ export default function SupportForm({ config, onBack, onNotify }) {
           onReset={resetForm}
           onBackHome={onBack}
           onDownload={handleDownload}
+          showDownload={config.type === "software"}
         />
       </div>
     );
