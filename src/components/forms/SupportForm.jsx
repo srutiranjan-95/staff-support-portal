@@ -9,8 +9,34 @@ import {
   createStaffComplaint,
 } from "../../service/apiSupport.js"; // Import your API
 
+// NOTE: this points at src/assets/preview.png. Vite/webpack will bundle
+// this into dist/assets automatically at build time — don't import
+// directly from dist, always import from the src assets folder.
+import preview from "../../assets/preview.png";
+
 function makeReferenceId() {
   return "REF-" + Math.floor(100000 + Math.random() * 900000);
+}
+
+// Small inline icon so we don't have to touch Icons.jsx.
+// Feel free to move this into Icons.jsx and import it instead.
+function PreviewIcon(props) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
 }
 
 /**
@@ -36,6 +62,7 @@ export default function SupportForm({ config, onBack, onNotify }) {
   const [submitted, setSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState("");
   const [receiptData, setReceiptData] = useState(null);
+  const [showPreview, setShowPreview] = useState(false);
 
   const handleFieldChange = (id, value) => {
     setValues((prev) => ({ ...prev, [id]: value }));
@@ -305,8 +332,34 @@ export default function SupportForm({ config, onBack, onNotify }) {
       </button> */}
 
       <div className="card">
-        <div className="card-header">
+        <div className="card-header" style={{ position: "relative" }}>
           <div className="card-icon">{config.icon}</div>
+
+          <button
+            type="button"
+            className="preview-icon-btn"
+            onClick={() => setShowPreview(true)}
+            aria-label="Preview image"
+            title="Preview image"
+            style={{
+              position: "absolute",
+              top: 0,
+              right: 0,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 34,
+              height: 34,
+              borderRadius: "50%",
+              border: "1px solid #e2e8f0",
+              background: "#fff",
+              color: "#2563eb",
+              cursor: "pointer",
+            }}
+          >
+            <PreviewIcon />
+          </button>
+
           <h1>{config.title}</h1>
           <p>{config.subtitle}</p>
         </div>
@@ -348,6 +401,73 @@ export default function SupportForm({ config, onBack, onNotify }) {
           )}
         </form>
       </div>
+
+      {showPreview && (
+        <div
+          className="preview-modal-overlay"
+          onClick={() => setShowPreview(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(15, 23, 42, 0.6)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1000,
+            padding: 24,
+          }}
+        >
+          <div
+            className="preview-modal-content"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#fff",
+              borderRadius: 12,
+              padding: 16,
+              maxWidth: "90vw",
+              maxHeight: "90vh",
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <strong>Reference Guide</strong>
+              <button
+                type="button"
+                onClick={() => setShowPreview(false)}
+                aria-label="Close preview"
+                style={{
+                  border: "none",
+                  background: "transparent",
+                  fontSize: 20,
+                  lineHeight: 1,
+                  cursor: "pointer",
+                }}
+              >
+                &times;
+              </button>
+            </div>
+
+            <img
+  src={preview}
+  alt="Preview"
+  style={{
+    maxWidth: "80vw",
+    maxHeight: "70vh",
+    objectFit: "contain",
+    borderRadius: 8,
+  }}
+/>
+          </div>
+        </div>
+      )}
     </>
   );
 }
